@@ -133,7 +133,7 @@ export default function LaunchOverlay({ lang }) {
           </form>
         )}
         {phase === 'countdown' && <p className="launch-countdown" role="timer">{seconds}</p>}
-        {phase === 'waiting' && <p role="status">{t('The website is launching shortly.', 'वेबसाइट केही क्षणमा सुरु हुँदै छ।')}</p>}
+        {phase === 'waiting.' && <p role="status">{t('The website is launching shortly.', 'वेबसाइट केही क्षणमा सुरु हुँदै छ।')}</p>}
         {phase === 'unavailable' && <p role="status">{t('Launch service unavailable. Retrying…', 'शुभारम्भ सेवा उपलब्ध छैन। फेरि प्रयास हुँदै छ…')}</p>}
       </div>
     </dialog>
