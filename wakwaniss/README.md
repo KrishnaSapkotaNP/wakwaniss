@@ -32,7 +32,7 @@ To use the gallery elsewhere, import the default export from `src/GoogleDrivePho
 ## One-time website launch
 
 1. Run `supabase/school-launch.sql` in the project's Supabase SQL Editor. It creates the shared launch record and allows the Vercel Function to claim it once.
-2. In Vercel Project Settings → Environment Variables, set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and a strong random `LAUNCH_CODE` for the relevant deployment environment. Use at least 16 random characters. Add `VITE_LAUNCH_ENABLED=true` to show the overlay. Keep the server variables out of client-side `VITE_` variables.
+2. In Vercel Project Settings → Environment Variables, set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and a strong random `LAUNCH_CODE` for the relevant deployment environment. Use at least 16 random characters. Keep the server variables out of client-side `VITE_` variables. The overlay appears when `/api/launch` confirms that a launch is pending.
 3. Redeploy and open the homepage on the ceremony display. Enter the code on that device. Other devices wait for the same launch time and dismiss their overlay automatically. The countdown plays on the device that claimed the launch, and the database keeps the site unlocked after refreshes or redeploys.
 
 Use a separate Supabase project for a rehearsal so it has its own launch record. The overlay is designed for a ceremony on an existing public site. The site's static files and public data remain accessible during the overlay.

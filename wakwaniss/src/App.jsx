@@ -318,7 +318,7 @@ function SchoolPortal({ facultiesPage = false }) {
         {facultiesPage ? <Faculties lang={lang} /> : <SchoolHome lang={lang} />}
       </main>
       <Footer lang={lang} facultiesPage={facultiesPage} />
-      {import.meta.env.VITE_LAUNCH_ENABLED === 'true' && <LaunchOverlay lang={lang} />}
+      <LaunchOverlay lang={lang} />
     </div>
   )
 }

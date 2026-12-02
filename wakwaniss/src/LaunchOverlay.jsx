@@ -12,12 +12,14 @@ export default function LaunchOverlay({ lang }) {
   const dialog = useRef(null)
   const revealAt = useRef(0)
   const t = (en, ne) => lang ? ne : en
+  const visible = phase !== 'checking' && phase !== 'inactive' && phase !== 'open'
 
   useEffect(() => {
+    if (!visible) return
     const modal = dialog.current
     modal.showModal()
     return () => modal.close()
-  }, [])
+  }, [visible])
 
   const checkingStatus = pendingPhases.includes(phase)
 
@@ -43,7 +45,7 @@ export default function LaunchOverlay({ lang }) {
         if (next === 'waiting') retryIn = Math.min(Math.max(remainingMs, 100), retryIn)
       } catch {
         if (controller.signal.aborted) return
-        setPhase((current) => current === 'checking' ? 'unavailable' : current)
+        setPhase((current) => current === 'checking' ? 'inactive' : current)
         retryIn = 5000
       }
       timer = window.setTimeout(checkStatus, retryIn)
@@ -104,7 +106,7 @@ export default function LaunchOverlay({ lang }) {
     }
   }
 
-  if (phase === 'open') return null
+  if (!visible) return null
 
   return (
     <dialog ref={dialog} className="launch-dialog" aria-labelledby="launch-title" onCancel={(event) => event.preventDefault()}>
@@ -132,7 +134,6 @@ export default function LaunchOverlay({ lang }) {
         )}
         {phase === 'countdown' && <p className="launch-countdown" role="timer">{seconds}</p>}
         {phase === 'waiting' && <p role="status">{t('The website is launching shortly.', 'वेबसाइट केही क्षणमा सुरु हुँदै छ।')}</p>}
-        {phase === 'checking' && <p role="status">{t('Checking launch status…', 'शुभारम्भको स्थिति जाँच हुँदै छ…')}</p>}
         {phase === 'unavailable' && <p role="status">{t('Launch service unavailable. Retrying…', 'शुभारम्भ सेवा उपलब्ध छैन। फेरि प्रयास हुँदै छ…')}</p>}
       </div>
     </dialog>
