@@ -29,6 +29,14 @@ Edit each teacher’s `<FacultyCard>` in `src/FacultyDirectory.jsx`. Use English
 
 To use the gallery elsewhere, import the default export from `src/GoogleDrivePhotoGallery.jsx` and render `<GoogleDrivePhotoGallery />`. Use `lang={1}` for Nepali and pass a unique `id` if there are multiple galleries on the page. In Create React App, use the same variable names with `REACT_APP_` in place of `VITE_`.
 
+## One-time website launch
+
+1. Run `supabase/school-launch.sql` in the project's Supabase SQL Editor. It creates the shared launch record and allows the Vercel Function to claim it once.
+2. In Vercel Project Settings → Environment Variables, set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and a strong random `LAUNCH_CODE` for the relevant deployment environment. Use at least 16 random characters. Add `VITE_LAUNCH_ENABLED=true` to show the overlay. Keep the server variables out of client-side `VITE_` variables.
+3. Redeploy and open the homepage on the ceremony display. Enter the code on that device. Other devices wait for the same launch time and dismiss their overlay automatically. The countdown plays on the device that claimed the launch, and the database keeps the site unlocked after refreshes or redeploys.
+
+Use a separate Supabase project for a rehearsal so it has its own launch record. The overlay is designed for a ceremony on an existing public site. The site's static files and public data remain accessible during the overlay.
+
 ## Image credits
 
 | Local file in `public/assets/images/` | Source |

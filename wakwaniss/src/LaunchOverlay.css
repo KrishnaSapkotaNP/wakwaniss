@@ -1,0 +1,59 @@
+html:has(.launch-dialog[open]) { overflow: hidden; }
+
+.launch-dialog {
+  width: min(100% - 2rem, 420px);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid #ffffff55;
+  border-radius: 12px;
+  background: #123c37ed;
+  color: white;
+  box-shadow: 0 12px 36px #0d2f2a40;
+  overscroll-behavior: contain;
+}
+
+.launch-dialog::backdrop { background: #0d2f2a65; }
+
+.launch-panel { padding: clamp(1.25rem, 5vw, 2rem); }
+.launch-panel h2 { color: var(--copper-hover); }
+.launch-panel p { margin-top: .8rem; }
+
+.launch-panel form {
+  display: grid;
+  gap: .6rem;
+  margin-top: 1.2rem;
+}
+
+.launch-panel input,
+.launch-panel button {
+  min-width: 0;
+  min-height: 44px;
+  padding: .55rem .75rem;
+  border-radius: 6px;
+}
+
+.launch-panel input {
+  border: 1px solid var(--control-line);
+  background: var(--paper);
+  color: var(--teal-deep);
+}
+
+.launch-panel button {
+  border: 0;
+  background: var(--copper);
+  color: var(--teal-deep);
+  font-weight: 750;
+}
+
+.launch-panel button:disabled { cursor: wait; opacity: .75; }
+
+.launch-panel :focus-visible { outline-color: var(--copper-hover); }
+
+.launch-countdown {
+  color: var(--copper-hover);
+  text-align: center;
+  font-size: clamp(4rem, 20vw, 7rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}

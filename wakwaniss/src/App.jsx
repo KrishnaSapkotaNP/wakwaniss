@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import AdminPanel from './admin.jsx'
 import FacultyDirectory from './FacultyDirectory.jsx'
 import GoogleDrivePhotoGallery from './GoogleDrivePhotoGallery.jsx'
+import LaunchOverlay from './LaunchOverlay.jsx'
 import { supabase } from './supabase.js'
 import { address, email, facultiesTitle, facilities, mapQuery, media, name, navigation, noticeTopics, phone, principal, programs } from './schoolContent.js'
 import './App.css'
@@ -257,6 +258,12 @@ function Footer({ lang, facultiesPage }) {
           <a href={`${homePrefix}#notices`}>{t('Notice Board', 'सूचना पाटी')}</a>
           <a href={`${homePrefix}#admission`}>{t('Admissions', 'भर्ना')}</a>
           <a id="calendar" href="https://saralpatro.com">{t('Nepali Calendar', 'नेपाली पात्रो')}</a>
+          <a href="https://www.civvy.tech/vtu-sgpa/vtu-sgpa-calculator" target="_blank" rel="noopener noreferrer">
+            {t('SGPA Calculator', 'SGPA क्याल्कुलेटर')}
+          </a>
+          <a href="https://www.civvy.tech/vtu-sgpa/cgpa-to-percentage" target="_blank" rel="noopener noreferrer">
+            {t('CGPA to Percentage', 'CGPA बाट प्रतिशत')}
+          </a>
           <Link to="/admin">{t('Admin Login', 'प्रशासक प्रवेश')}</Link>
         </div>
         <div className="footer-map">
@@ -311,6 +318,7 @@ function SchoolPortal({ facultiesPage = false }) {
         {facultiesPage ? <Faculties lang={lang} /> : <SchoolHome lang={lang} />}
       </main>
       <Footer lang={lang} facultiesPage={facultiesPage} />
+      {import.meta.env.VITE_LAUNCH_ENABLED === 'true' && <LaunchOverlay lang={lang} />}
     </div>
   )
 }
