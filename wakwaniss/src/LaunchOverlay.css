@@ -12,7 +12,10 @@ html:has(.launch-dialog[open]) { overflow: hidden; }
   overscroll-behavior: contain;
 }
 
-.launch-dialog::backdrop { background: #0d2f2a65; }
+.launch-dialog::backdrop {
+  background: #0d2f2a65;
+  backdrop-filter: blur(8px);
+}
 
 .launch-panel { padding: clamp(1.25rem, 5vw, 2rem); }
 .launch-panel h2 { color: var(--copper-hover); }
