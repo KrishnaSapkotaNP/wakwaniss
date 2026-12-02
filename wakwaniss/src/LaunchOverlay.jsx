@@ -112,7 +112,7 @@ export default function LaunchOverlay({ lang }) {
     <dialog ref={dialog} className="launch-dialog" aria-labelledby="launch-title" onCancel={(event) => event.preventDefault()}>
       <div className="launch-panel">
         <h2 id="launch-title">{phase === 'celebrate'
-          ? t('The website is live!', 'वेबसाइट सुरु भयो!')
+          ? t('बधाई छ!!', 'वेबसाइट सुरु भयो!')
           : t('School Website Launch', 'विद्यालयको वेबसाइट शुभारम्भ')}</h2>
         {phase === 'ready' && (
           <form onSubmit={launch}>
