@@ -70,7 +70,7 @@ function PortalHeader({ lang, setLang, facultiesPage }) {
         <div className="branding">
           <h1 lang={lang ? 'ne' : 'en'}>{name[lang]}</h1>
           <p className="alternate-name" lang={lang ? 'en' : 'ne'}>{name[1 - lang]}</p>
-          <p className="affiliation">{t('Estd. 1972', 'स्था. २०२९ वि.सं.')} <span>·</span> {t('Affiliated with NEB', 'राष्ट्रिय परीक्षा बोर्डसँग आबद्ध')}</p>
+          <p className="affiliation">{t('Estd. 2029 BS', 'स्था. २०२९ वि.सं.')} <span>·</span> {t('Affiliated with NEB', 'राष्ट्रिय परीक्षा बोर्डसँग आबद्ध')}</p>
         </div>
         <img className="nepal-flag" src={asset('nepal-flag.svg')} alt={t('Flag of Nepal', 'नेपालको राष्ट्रिय झण्डा')} width="51" height="63" />
       </div>
@@ -350,7 +350,7 @@ function SchoolHome({ lang }) {
       <section id="about" className="section about-section wrap" aria-labelledby="about-title">
         <div className="about-copy">
           <SectionTitle id="about-title" title={t('Welcome to Wakwani', 'वाक्वाणीमा स्वागत छ')} />
-          <p>{t('Established in 1972, Shree Wakwani Secondary School serves students and families in Jargaha, Sunwal–11, Nawalparasi.', `वि.सं. २०२९ मा स्थापित ${name[1]}ले नवलपरासीको सुनवल–११, जर्गाहाका विद्यार्थी र परिवारलाई सेवा दिँदै आएको छ।`)}</p>
+          <p>{t('Established in 2029 BS, Shree Wakwani Secondary School serves students and families in Jargaha, Sunwal–11, Nawalparasi.', `वि.सं. २०२९ मा स्थापित ${name[1]}ले नवलपरासीको सुनवल–११, जर्गाहाका विद्यार्थी र परिवारलाई सेवा दिँदै आएको छ।`)}</p>
           <p>{t('The school offers education through Grade 10 and continues into Grades 11 and 12 with Management and Education under the National Examinations Board.', 'विद्यालयमा कक्षा १० सम्मको पढाइका साथै राष्ट्रिय परीक्षा बोर्डअन्तर्गत कक्षा ११ र १२ मा व्यवस्थापन र शिक्षा विषयको पढाइ हुन्छ।')}</p>
           <a className="text-action" href="#facilities"><Icon>domain</Icon>{t('Explore school facilities', 'विद्यालयका सुविधाहरू हेर्नुहोस्')}</a>
         </div>
